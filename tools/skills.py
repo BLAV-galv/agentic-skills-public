@@ -190,6 +190,12 @@ def validate_repo(report: Report) -> None:
     plugin_dirs = sorted(p for p in PLUGINS.iterdir() if p.is_dir()) if PLUGINS.is_dir() else []
     for plugin in plugin_dirs:
         manifest_path = plugin / ".claude-plugin" / "plugin.json"
+        if not manifest_path.is_file() and (plugin / "README.md").is_file():
+            # A "coming soon" category: README only until its first skill is published.
+            check_name(plugin, plugin.name, report, "folder name")
+            if plugin.name in listed:
+                report.error(MARKETPLACE, f"'{plugin.name}' has no plugin.json yet, so it must not be listed in the marketplace")
+            continue
         manifest = load_json(manifest_path, report)
         if manifest is None:
             continue
@@ -218,6 +224,10 @@ def build_catalog() -> str:
     lines: list[str] = [CATALOG_START, ""]
     plugin_dirs = sorted(p for p in PLUGINS.iterdir() if p.is_dir()) if PLUGINS.is_dir() else []
     for plugin in plugin_dirs:
+        skills_dir = plugin / "skills"
+        published = [s for s in sorted(skills_dir.iterdir()) if (s / "SKILL.md").is_file()] if skills_dir.is_dir() else []
+        if not published:
+            continue  # category has nothing published yet; its page lists what's coming
         try:
             manifest = json.loads((plugin / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
@@ -228,12 +238,9 @@ def build_catalog() -> str:
             lines.append(manifest["description"])
             lines.append("")
         rows = []
-        skills_dir = plugin / "skills"
-        if skills_dir.is_dir():
-            for skill in sorted(s for s in skills_dir.iterdir() if s.is_dir()):
+        if True:
+            for skill in published:
                 skill_md = skill / "SKILL.md"
-                if not skill_md.is_file():
-                    continue  # coming soon; listed on the category page instead
                 fm = read_frontmatter(skill_md)[0] or {}
                 desc = " ".join(str(fm.get("description", "")).split())
                 first = re.split(r"(?<=[.!?])\s", desc, maxsplit=1)[0]

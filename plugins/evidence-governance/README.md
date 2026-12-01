@@ -76,3 +76,5 @@ claude plugin install evidence-governance@agentic-skills-public
 ```
 
 For claude.ai or other agents, see the [main README](../../README.md#install).
+
+[Back to all categories](../../)
