@@ -40,6 +40,7 @@ Skills for keeping AI work grounded in evidence: reviewing submissions, qualifyi
 
 | Skill | Status | Version | What it does |
 |---|---|---|---|
+| [`evidence-and-claim-qualification`](plugins/evidence-governance/skills/evidence-and-claim-qualification/) | Beta | 0.4 | Qualifies a claim against the evidence it depends on. |
 | [`submission-receipt-and-structural-review`](plugins/evidence-governance/skills/submission-receipt-and-structural-review/) | Beta | 0.3 | Inventories submission parts exactly as received, in multipart receipt order, and applies only the structural checks that the applicable submission contract requires. |
 
 <!-- catalog:end -->
