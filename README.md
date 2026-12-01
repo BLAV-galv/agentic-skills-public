@@ -29,7 +29,7 @@ Copy the skill folder into the place your agent framework loads skills from. The
 
 | Category | Status | Focus |
 |---|---|---|
-| `evidence-governance` | Publishing | Keeping AI work grounded in evidence: intake review, claim qualification, approval tracking, release review |
+| [`evidence-governance`](plugins/evidence-governance/) | Publishing | Keeping AI work grounded in evidence: intake review, claim qualification, approval tracking, release review |
 | `agent-build` | Planned | Designing, scoping and governing agents and their instructions |
 | `woodworking` | Planned | Shop equipment, materials, takeoffs and operation planning |
 | `lifestyle` | Planned | Household capacity, meals, schedules and upkeep |
@@ -42,7 +42,7 @@ The tables below are generated from the skill files. Don't edit them by hand. Ru
 
 <!-- catalog:start -->
 
-### evidence-governance
+### [evidence-governance](plugins/evidence-governance/)
 
 Skills for keeping AI work grounded in evidence: reviewing submissions, qualifying claims, and tracking approvals.
 
@@ -75,11 +75,13 @@ Every skill folder has its own `README.md` with its status, inputs, outputs and 
 .claude-plugin/marketplace.json     marketplace catalog (one entry per category)
 plugins/<category>/
   .claude-plugin/plugin.json        plugin manifest
+  README.md                         category overview: why these skills exist, every skill and its status
   skills/<skill-name>/
     SKILL.md                        the skill
     README.md                       introduction for people browsing the repo
     references/                     optional supporting docs
     scripts/                        optional deterministic helpers
+                                    (a coming-soon skill's folder holds only README.md)
 tools/skills.py                     validate, catalog and package tooling
 .github/workflows/validate.yml      runs the validator on every push and pull request
 ```

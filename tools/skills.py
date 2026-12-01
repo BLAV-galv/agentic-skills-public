@@ -101,8 +101,16 @@ def validate_skill(folder: Path, report: Report) -> dict | None:
     skill_md = folder / "SKILL.md"
     if not skill_md.is_file():
         others = [p.name for p in folder.iterdir() if p.name.lower() == "skill.md"]
-        hint = f" (found {others[0]}; the file name must be uppercase SKILL.md)" if others else ""
-        report.error(folder, f"no SKILL.md{hint}")
+        if others:
+            report.error(folder, f"found {others[0]}; the file name must be uppercase SKILL.md")
+        elif (folder / "README.md").is_file():
+            # A "coming soon" folder: README only, SKILL.md not published yet.
+            check_name(folder, folder.name, report, "folder name")
+            for f in sorted(folder.rglob("*")):
+                if f.is_file() and f.name != "README.md":
+                    report.error(f, "a coming-soon folder should hold only README.md until SKILL.md is added")
+        else:
+            report.error(folder, "no SKILL.md (or README.md for a coming-soon skill)")
         return None
 
     fm, _body = read_frontmatter(skill_md)
@@ -193,8 +201,10 @@ def validate_repo(report: Report) -> None:
         elif listed[plugin.name].rstrip("/") != f"./plugins/{plugin.name}":
             report.error(MARKETPLACE, f"entry '{plugin.name}' should use source './plugins/{plugin.name}'")
         skills_dir = plugin / "skills"
-        if not skills_dir.is_dir() or not any(s.is_dir() for s in skills_dir.iterdir()):
-            report.warn(plugin, "plugin has no skills yet")
+        if not skills_dir.is_dir() or not any((s / "SKILL.md").is_file() for s in skills_dir.iterdir() if s.is_dir()):
+            report.warn(plugin, "plugin has no published skills yet")
+        if not (plugin / "README.md").is_file():
+            report.warn(plugin, "no README.md introducing the category")
 
     seen: dict[str, Path] = {}
     for _plugin, skill in iter_skills():
@@ -212,7 +222,7 @@ def build_catalog() -> str:
             manifest = json.loads((plugin / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             manifest = {}
-        lines.append(f"### {plugin.name}")
+        lines.append(f"### [{plugin.name}]({plugin.relative_to(ROOT).as_posix()}/)")
         lines.append("")
         if manifest.get("description"):
             lines.append(manifest["description"])
@@ -222,8 +232,9 @@ def build_catalog() -> str:
         if skills_dir.is_dir():
             for skill in sorted(s for s in skills_dir.iterdir() if s.is_dir()):
                 skill_md = skill / "SKILL.md"
-                fm = read_frontmatter(skill_md)[0] if skill_md.is_file() else None
-                fm = fm or {}
+                if not skill_md.is_file():
+                    continue  # coming soon; listed on the category page instead
+                fm = read_frontmatter(skill_md)[0] or {}
                 desc = " ".join(str(fm.get("description", "")).split())
                 first = re.split(r"(?<=[.!?])\s", desc, maxsplit=1)[0]
                 meta = fm.get("metadata") if isinstance(fm.get("metadata"), dict) else {}
@@ -234,7 +245,7 @@ def build_catalog() -> str:
         if rows:
             lines += ["| Skill | Status | Version | What it does |", "|---|---|---|---|", *rows]
         else:
-            lines.append("_No skills published yet._")
+            lines.append("_No skills published yet. See the category page for what's coming._")
         lines.append("")
     lines.append(CATALOG_END)
     return "\n".join(lines)
@@ -260,7 +271,7 @@ def cmd_catalog(check: bool) -> int:
 
 
 def cmd_package(name: str) -> int:
-    matches = [s for _p, s in iter_skills() if s.name == name]
+    matches = [s for _p, s in iter_skills() if s.name == name and (s / "SKILL.md").is_file()]
     if not matches:
         print(f"No skill folder named '{name}' under plugins/*/skills/.")
         return 1

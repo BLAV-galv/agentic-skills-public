@@ -19,7 +19,9 @@ Inventories submission parts exactly as received, in multipart receipt order, an
 
 ## Why it exists
 
-When an agent receives work from other agents or people, it tends to tidy the material, fill gaps and report success. This skill does the opposite. It records what actually arrived, in the order it arrived, runs only the checks the contract calls for, and reports honestly what was checked, what was skipped and why. A clean result never hides missing history or a validator that didn't run.
+> I would ask ChatGPT to research a topic, but I needed to be able to trust the output. So I started pasting one model's output into another, or opening a new chat in the same model to red-team its assertions. I wanted the models to leave a trail of breadcrumbs supporting each assertion, and on top of that, I wanted the analysis done through several lenses.
+
+This skill is the first step in that process. It records exactly what came back, in order and unchanged, and checks its structure before anything is judged. Weighing the evidence and combining several answers are separate skills in this category.
 
 ## What it needs
 
