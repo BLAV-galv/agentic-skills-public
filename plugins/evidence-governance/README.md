@@ -32,7 +32,7 @@ These describe what each skill is designed to do. They are not claims that any s
 | Skill | Everyday purpose | For AI builders | Status |
 |---|---|---|---|
 | [Submission Receipt and Structural Review](skills/submission-receipt-and-structural-review/) | Checks that submitted material is complete enough for the required format review, without changing what was submitted. | Contract-scoped intake validator: preserves multipart order, documents skipped checks and missing predecessors; does not assess truth or approve content. | Beta |
-| [Evidence and Claim Qualification](skills/evidence-and-claim-qualification/) | Checks whether a statement is actually supported by the available evidence and identifies what can't be verified. | Claim-grounding gate: distinguishes inspected, reported and unavailable sources; retains applicability limits and contradictory evidence. | Coming soon |
+| [Evidence and Claim Qualification](skills/evidence-and-claim-qualification/) | Checks whether a statement is actually supported by the available evidence and identifies what can't be verified. | Claim-grounding gate: distinguishes inspected, reported and unavailable sources; retains applicability limits and contradictory evidence. | Beta |
 | [Multi-Return Synthesis and Deduplication](skills/multi-return-synthesis-and-deduplication/) | Combines findings from several reviewers without losing meaningful differences or disagreements. | Provenance-aware synthesis and deduplication: merges genuine overlap while preserving conditional branches, attribution and unresolved decisions. | Coming soon |
 
 ## Approvals, rules and records
