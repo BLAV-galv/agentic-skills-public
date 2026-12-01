@@ -1,0 +1,14 @@
+{
+  "name": "agentic-skills-public",
+  "description": "Reusable agent skills, grouped by category. Install one category at a time.",
+  "owner": {
+    "name": "BLAV-galv"
+  },
+  "plugins": [
+    {
+      "name": "evidence-governance",
+      "source": "./plugins/evidence-governance",
+      "description": "Skills for keeping AI work grounded in evidence: reviewing submissions, qualifying claims, and tracking approvals."
+    }
+  ]
+}
