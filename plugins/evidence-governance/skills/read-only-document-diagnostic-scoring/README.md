@@ -1,14 +1,14 @@
 # Read-Only Document Diagnostic Scoring
 
-![Status: Coming soon](https://img.shields.io/badge/status-coming%20soon-lightgrey)
+![Status: Specified](https://img.shields.io/badge/status-specified-lightgrey)
 
-> **Coming soon.** This skill is written and in review. Its `SKILL.md` will be added here when it's ready. Watch or star the repo to hear when it's published.
+> **Specified and ready to compile.** Its `SKILL.md` will be added here once it's compiled and reviewed. Watch or star the repo to hear when it's published.
 
 | | |
 |---|---|
 | **Name** | `read-only-document-diagnostic-scoring` |
 | **Category** | evidence-governance |
-| **Status** | Coming soon |
+| **Status** | Specified |
 
 ## What it does
 

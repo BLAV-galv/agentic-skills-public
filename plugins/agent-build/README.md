@@ -12,7 +12,7 @@ I'm bootstrapping the agent builder with the woodworking agent. Each round of th
 
 ## The skills
 
-All of these are written and in review. They'll be published here one at a time.
+All of these are specified and ready to compile. They'll be published here one at a time.
 
 ### Scoping an agent
 
