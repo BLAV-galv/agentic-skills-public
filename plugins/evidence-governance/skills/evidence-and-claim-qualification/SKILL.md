@@ -2,7 +2,7 @@
 name: evidence-and-claim-qualification
 description: Qualifies a claim against the evidence it depends on. Records each source basis as inspected, reported, inferred or unavailable, gives a support verdict only to inspected sources, combines them into one claim-level verdict, and records separately whether the supported proposition applies to the target. Keeps contradictions and dated corrections visible instead of resolving them. Use when a material claim depends on a source and needs to be checked against what that source actually supports.
 metadata:
-  version: "0.4"
+  version: "0.4.1"
   status: beta
 ---
 
@@ -98,7 +98,7 @@ When sources disagree or the original is unavailable, keep each basis and state 
 
 ### 3.9 Limits
 - Model agreement and self-checking don't independently verify a claim.
-- Don't set `evidence_verification`. A separate intake step sets that field, using the claim-level verdict from this skill.
+- Don't mark the claim as verified. This skill only qualifies the claim; whether to accept it is decided in a separate step that uses this skill's verdict.
 - Don't decide unresolved ownership or approval. Leave those to the user.
 - Notes are free text, not extra named fields: on a basis, what is missing and why, what an inference was drawn from, an unresolved correction, or an unknown version; on the claim, which part is supported (section 3.5) or which part each basis covers.
 

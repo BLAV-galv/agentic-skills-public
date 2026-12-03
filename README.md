@@ -13,7 +13,7 @@ Skills are grouped into four folders, one per category:
 | [Woodworking](plugins/woodworking/) | Running a small shop: equipment and material inventory, measurements, purchasing, production planning, safety readiness and costing | Coming soon |
 | [Lifestyle](plugins/lifestyle/) | Realistic daily plans, meals and shopping, family schedules, household deadlines and home upkeep | Coming soon |
 
-Each category's page explains why its skills exist and lists every skill in it. Each skill has its own folder with a README, plus a `SKILL.md` once it's published.
+Each category's page explains why its skills exist and lists every skill in it. Evidence & Governance has a folder for each skill, with a README now and a `SKILL.md` once published. The other categories list their skills on the category page; folders are added as skills are compiled.
 
 **Each category is generally a candidate for an agent.** I'm building toward a woodworking agent for my small business and an agent that builds other agents. Skills aren't locked to their category, though. Some Evidence & Governance skills will likely become part of the woodworking agent where they fit.
 
@@ -40,7 +40,7 @@ Skills for keeping AI work grounded in evidence: reviewing submissions, qualifyi
 
 | Skill | Status | Version | What it does |
 |---|---|---|---|
-| [`evidence-and-claim-qualification`](plugins/evidence-governance/skills/evidence-and-claim-qualification/) | Beta | 0.4 | Qualifies a claim against the evidence it depends on. |
+| [`evidence-and-claim-qualification`](plugins/evidence-governance/skills/evidence-and-claim-qualification/) | Beta | 0.4.1 | Qualifies a claim against the evidence it depends on. |
 | [`submission-receipt-and-structural-review`](plugins/evidence-governance/skills/submission-receipt-and-structural-review/) | Beta | 0.3 | Inventories submission parts exactly as received, in multipart receipt order, and applies only the structural checks that the applicable submission contract requires. |
 
 <!-- catalog:end -->

@@ -14,7 +14,7 @@ Two related skills live in [Evidence & Governance](../evidence-governance/) beca
 
 ## The skills
 
-All of these are written and in review. They'll be published here one at a time.
+All of these are specified and ready to compile. They'll be published here one at a time.
 
 ### Planning and meals
 

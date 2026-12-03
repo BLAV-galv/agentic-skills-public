@@ -16,7 +16,7 @@ tools/skills.py                     validate, catalog and package tooling
 .github/workflows/validate.yml      runs the checks on every push and pull request
 ```
 
-Each category is one Claude Code plugin, so people can install only the categories they need. A category folder with only a `README.md` is coming soon: it gets its `.claude-plugin/plugin.json` and a marketplace entry when its first skill is published. Likewise, a skill folder with only a `README.md` is a skill that's coming soon.
+Each category is one Claude Code plugin, so people can install only the categories they need. A category folder with only a `README.md` is coming soon: it gets its `.claude-plugin/plugin.json` and a marketplace entry when its first skill is published. Likewise, a skill folder with only a `README.md` is a specified skill that hasn't been compiled yet.
 
 ## How a skill gets published
 
@@ -30,6 +30,7 @@ Each skill starts as a written description of a workflow used and refined in rea
 
 ## Status and versions
 
+- **Specified**: fully defined and ready to compile. The skill's README describes it; its `SKILL.md` isn't published yet.
 - **Beta** (`0.x`): complete and usable, but still in final review. Rules and output format may change before 1.0.
 - **Stable** (`1.0` and up): reviewed and approved. Changes follow semantic versioning.
 

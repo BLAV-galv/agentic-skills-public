@@ -6,11 +6,11 @@ Skills for running a small shop: equipment and material inventory, measurements,
 
 ## Why these skills exist
 
-**A woodworking agent.** I run a small woodworking business, and I want to combine the craft with bleeding-edge AI to build an agent and an app around it: first to help myself, then to help other businesses in similar trades. I've looked for efficiency across the board, from inventory and purchasing to costing, design-to-fabrication and production workflows. That means following a board from the lumberyard through every cut so the same wood is never counted twice, recording where each measurement was taken from, planning a job around shared machines, clamps and one operator, and showing how shop capacity limits what can be offered for sale. The operator still signs off on every physical step.
+**A woodworking agent.** I run a small woodworking business and I'm bootstrapping an AI agent to help run it, built on the same human-supervised skills as the rest of this repo. I've looked for efficiency across the board, from inventory and purchasing to costing, design-to-fabrication and production workflows. That means following a board from the lumberyard through every cut so the same wood is never counted twice, recording where each measurement was taken from, planning a job around shared machines, clamps and one operator, and showing how shop capacity limits what can be offered for sale. The operator still signs off on every physical step.
 
 ## The skills
 
-All of these are written and in review. They'll be published here one at a time.
+All of these are specified and ready to compile. They'll be published here one at a time.
 
 ### Tools, stock and dimensions
 
@@ -28,7 +28,7 @@ All of these are written and in review. They'll be published here one at a time.
 |---|---|---|
 | Supplier Call and Purchase List | Prepares for a lumberyard visit by organizing what to ask and which stock to have staff pull first. | A call checklist and a purchase list ordered by pickup priority, with quantities by material and thickness. |
 | Equipment-Aware Method Selection | Chooses how to make a cut or shape with the equipment in the shop, comparing setup, handling and downstream work after checking safety and quality. | Ranked methods with reasons, including a rejected option and what would change the choice. |
-| Manufacturing Operation Planning | Works out what can happen next when a job shares machines, clamps and one operator. Keeps hands-on time separate from waiting for glue or finish. | A dependency map linking operations to prerequisites, resources and readiness. The operator signs off each physical operation. |
+| Manufacturing Operation Planning | Works out what can happen next when a job shares machines, clamps and one operator. Keeps active work time separate from waiting for glue or finish. | A dependency map linking operations to prerequisites, resources and readiness. The operator signs off each physical operation. |
 | Operation Safety and Readiness Review | Checks the plan against the shop's required safeguards and identifies any evidence or sign-off still needed. | A readiness finding listing any safeguards still unresolved. |
 
 ### Fabrication, progress and sales
